@@ -1,0 +1,12 @@
+# NFB-X 1.0 | 仅供合并，不可替换完整配置。每段内容放入已有同名区段。
+# 要求已有 Twitter 和 OpenAI 策略组。放行时沿用这台设备的原始分流。
+[policy]
+static = NFB-X统计, reject, Twitter
+static = NFB-共享IMA, OpenAI, reject
+
+[filter_local]
+host, analytics.x.com, NFB-X统计
+host, imasdk.googleapis.com, NFB-共享IMA
+
+[task_local]
+event-interaction NFB-X.js, tag=NFB 总开关, enabled=true
